@@ -45,7 +45,7 @@ exports.javascripts = {
 };
 ```
 
-## Default configurations
+## Default configuration
 
 ### [global](https://github.com/videinfra/static-website-builder/blob/master/tasks/global/config.js)
 Global source file and destination folders where to compile / copy source into
