@@ -75,7 +75,8 @@ exports.paths = {
 Clean tasks removes files from previous builds
 ```js
 exports.clean = {
-  // Patterns, relative to the destination folder, https://gulpjs.com/docs/en/getting-started/explaining-globs/
+  // Patterns, relative to the destination folder
+  // see https://gulpjs.com/docs/en/getting-started/explaining-globs/
   patterns: ['assets/**', 'temp-folder']
 };
 ```
