@@ -1,3 +1,29 @@
+##### Table of Contents  
+[Configuration file](#configuration-file)  
+[Disabling tasks](#disabling-tasks)  
+[Development / production specific configuration](#development--production-specific-configuration)  
+[Default configuration](#default-configuration)
+* [global](#global)
+* [browserSync](#browserSync)
+* [clean](#clean)
+* [data](#data)
+* [fonts](#fonts)
+* [html](#html)
+* [icons](#icons)
+* [images](#images)
+* [javascripts](#javascripts)
+* [sizereport](#sizereport)
+* [static](#static)
+* [stylesheets](#stylesheets)
+
+[Plugins](#plugins)
+* [SASS plugin](#sass-plugin)
+* [TWIG plugin](#twig-plugin)
+* [TWIG symfony plugin](#twig-symfony-plugin)
+* [TWIG lodash plugin](#twig-lodash-plugin)
+
+## Configuration file
+
 By default builder will look for configuration file in [`config/config.js`](https://github.com/videinfra/static-website-builder/blob/master/init/default/config/config.js).
 
 Folder where to look for `config.js` can be changed by setting `BUILDER_CONFIG_PATH` environmental variable.
@@ -322,6 +348,26 @@ exports.paths = {
         'src': 'stylesheets',
         'dest': 'assets/stylesheets',
     }
+};
+```
+
+## Plugins
+
+### [SASS plugin](https://github.com/videinfra/static-website-builder/blob/master/plugins/sass.js)
+Add SASS and SCSS file compilation
+
+```js
+exports.plugins = [
+  require('@videinfra/static-website-builder/plugins/sass')
+];
+```
+```js
+exports.stylesheets= {
+  // SASS options
+  // see https://github.com/sass/node-sass#options
+  sass: {
+    includePaths: ['./node_modules'],
+  },
 };
 ```
 
