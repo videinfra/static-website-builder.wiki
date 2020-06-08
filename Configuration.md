@@ -107,7 +107,7 @@ will create an object and in templates which allows to use
 {{ person.name }}
 ```
 
-### [fonts](https://github.com/videinfra/static-website-builder/blob/master/tasks/clean/config.js)
+### [fonts](https://github.com/videinfra/static-website-builder/blob/master/tasks/fonts/config.js)
 Fonts task copies font files from source into destination folder
 ```js
 exports.fonts = {
@@ -129,7 +129,7 @@ exports.html= {
   // Filename extensions, TWIG plugin adds 'twig' extension
   extensions: ['html'],
   
-  // Glob list of files, which to ignore
+  // Glob list of files, which to ignore, relative to the html source folder
   // see https://gulpjs.com/docs/en/getting-started/explaining-globs/
   // TWIG plugin adds folders, 'macros', 'layouts', 'partials', 'shared' to the list
   ignore: [
@@ -147,4 +147,166 @@ exports.html= {
     htmlmin: false
   },
 };
+```
+
+### [icons](https://github.com/videinfra/static-website-builder/blob/master/tasks/icons/config.js)
+Icons task takes individual SVG icons and creates an SVG sprite `icons.svg`
+
+```js
+exports.icons = {
+  // Glob list of files, which to ignore, relative to the icon source folder
+  // see https://gulpjs.com/docs/en/getting-started/explaining-globs/
+  ignore: [],
+
+  // Filename extensions
+  extensions: ['svg'],
+
+  // SVG store configuration
+  // see https://github.com/w0rm/gulp-svgstore
+  svgstore: {},
+
+  // SVG min configuration
+  // see https://github.com/ben-eb/gulp-svgmin#plugins
+  svgmin: [],
+};
+```
+
+### [images](https://github.com/videinfra/static-website-builder/blob/master/tasks/images/config.js)
+Images task copies all files from image source folder into destination folder
+```js
+exports.images= {
+  // Glob list of files, which to ignore, relative to the image source folder
+  // see https://gulpjs.com/docs/en/getting-started/explaining-globs/
+  ignore: [],
+};
+```
+
+### [javascripts](https://github.com/videinfra/static-website-builder/blob/master/tasks/javascripts/config.js)
+Javascript task transpiles and bundles JS using Webpack and Babel
+```js
+exports.javascripts = {
+    // Glob list of files, which to ignore, relative to the javascript source folder
+    // see https://gulpjs.com/docs/en/getting-started/explaining-globs/
+    ignore: [],
+
+    // JS file extensions
+    extensions: ['js', 'json'],
+
+    // Instead of 'entry' we provide filename which list all entries
+    entryList: '_entries.js',
+
+    // Webpack configuration
+    // see https://webpack.js.org/configuration/
+    webpack: { /* ... */ },
+};
+```
+
+### [sizereport](https://github.com/videinfra/static-website-builder/blob/master/tasks/sizereport/config.js)
+Size report task generates file size report after production build
+```js
+exports.sizereport = {
+  // see https://www.npmjs.com/package/gulp-sizereport#options
+};
+```
+
+### [static](https://github.com/videinfra/static-website-builder/blob/master/tasks/static/config.js)
+Static task copies all files from static source folder into static destination folder
+```js
+exports.static = {
+  // Glob list of files, which to ignore, relative to the static source path
+  // see https://gulpjs.com/docs/en/getting-started/explaining-globs/
+  ignore: [],
+};
+```
+
+### [stylesheets](https://github.com/videinfra/static-website-builder/blob/master/tasks/stylesheets/config.js)
+Stylesheets task copies CSS files and runs them though postcss with autoprefixing and minification
+
+To enable SASS/SCSS compiling include SASS plugin in the plugin list
+```js
+exports.stylesheets= {
+  // Glob list of files, which to ignore, relative to the stylesheet source folder
+  // see https://gulpjs.com/docs/en/getting-started/explaining-globs/
+  ignore: [],
+
+  // File extensions
+  // SASS plugin adds 'scss'
+  extensions: ['css'],
+
+  // Auto prefixer options, set to `false` to disabled
+  // see https://github.com/postcss/autoprefixer#options
+  autoprefixer: {},
+
+  // CSS nano, set to `false` to disabled
+  // see https://cssnano.co/guides/optimisations
+  cssnano: {},
+
+  // PostCSS plugins and options, set to `false` to disabled
+  // see https://github.com/postcss/postcss
+  postcss: {
+    plugins: [],
+    options: {},
+  },
+
+  // Sourcemaps, set to `false` to disabled
+  // see https://www.npmjs.com/package/gulp-sourcemaps
+  sourcemaps: {
+    init: {},
+    write: {}
+  },
+};
+```
+
+### [TWIG plugin](https://github.com/videinfra/static-website-builder/blob/master/plugins/twig.js)
+TWIG support to render .twig templates into html
+
+```js
+exports.plugins = [
+  require('@videinfra/static-website-builder/plugins/twig')
+];
+```
+```js
+exports.html = {
+  // see https://github.com/twigjs/twig.js/
+  twig: {},
+};
+```
+
+### TWIG symfony plugin
+Additional TWIG filters to mimic symfony:
+- `humanize` - makes a technical name human readable
+- `cdnify` - adds a CDN path to the url
+- `version` - adds a random version string to the url
+
+Additional TWIG functions to mimic symfony:
+- `asset()` - adds a CDN and version string to the url
+
+```js
+exports.plugins = [
+  require('@videinfra/static-website-builder/twig/symfony-filters'),
+  require('@videinfra/static-website-builder/twig/symfony-functions')
+];
+```
+```js
+exports.html = {
+  // List of CDNs when using symphony filters / funtions
+  cdns: [],
+
+  // Add file version number when using symphony filters / funtions
+  version: false,
+};
+```
+
+### TWIG lodash plugin
+Additional TWIG filters from lodash:
+- [`omit`](http://lodash.com/docs/#omit)
+- [`pick`](http://lodash.com/docs/#pick)
+- [`filter`](http://lodash.com/docs/#filter)
+- [`reject`](http://lodash.com/docs/#reject)
+- [`find`](http://lodash.com/docs/#find)
+
+```js
+exports.plugins = [
+  require('@videinfra/static-website-builder/twig/lodash-filters'),
+];
 ```
