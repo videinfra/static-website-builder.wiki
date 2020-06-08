@@ -61,6 +61,14 @@ exports.paths = {
 exports.browserSync = {
   // See https://www.browsersync.io/docs/options for options
 };
+
+exports.paths = {
+    browserSync: {
+        // Server root directory, relative to the project
+        // If not set then global dest folder
+        'dest': null,
+    }
+};
 ```
 
 ### [clean](https://github.com/videinfra/static-website-builder/blob/master/tasks/clean/config.js)
@@ -92,6 +100,12 @@ exports.data = {
     // eg, person-names.js -> {'personNames': ...}
     groupByFileName: false,
 };
+
+exports.paths = {
+    data: {
+        'src': 'html/data',
+    }
+};
 ```
 
 By default all data from all files will be merged ignoring the filename. By settings `groupByFileName: true` filename will be used to group data, eg.
@@ -117,6 +131,13 @@ exports.fonts = {
 
   // Font file extensions
   extensions: ['woff2', 'woff', 'eot', 'ttf', 'svg', 'otf'],
+};
+
+exports.paths = {
+    fonts: {
+        'src': 'fonts',
+        'dest': 'assets/fonts',
+    }
 };
 ```
 
@@ -147,6 +168,13 @@ exports.html= {
     htmlmin: false
   },
 };
+
+exports.paths = {
+    html: {
+        'src': 'html',
+        'dest': '',
+    }
+};
 ```
 
 ### [icons](https://github.com/videinfra/static-website-builder/blob/master/tasks/icons/config.js)
@@ -169,6 +197,13 @@ exports.icons = {
   // see https://github.com/ben-eb/gulp-svgmin#plugins
   svgmin: [],
 };
+
+exports.paths = {
+    icons: {
+        'src': 'icons',
+        'dest': 'assets/images',
+    }
+};
 ```
 
 ### [images](https://github.com/videinfra/static-website-builder/blob/master/tasks/images/config.js)
@@ -178,6 +213,13 @@ exports.images= {
   // Glob list of files, which to ignore, relative to the image source folder
   // see https://gulpjs.com/docs/en/getting-started/explaining-globs/
   ignore: [],
+};
+
+exports.paths = {
+    images: {
+        'src': 'images',
+        'dest': 'assets/images',
+    }
 };
 ```
 
@@ -199,6 +241,13 @@ exports.javascripts = {
     // see https://webpack.js.org/configuration/
     webpack: { /* ... */ },
 };
+
+exports.paths = {
+    javascripts: {
+        'src': 'javascripts',
+        'dest': 'assets/javascripts',
+    }
+};
 ```
 
 ### [sizereport](https://github.com/videinfra/static-website-builder/blob/master/tasks/sizereport/config.js)
@@ -216,6 +265,13 @@ exports.static = {
   // Glob list of files, which to ignore, relative to the static source path
   // see https://gulpjs.com/docs/en/getting-started/explaining-globs/
   ignore: [],
+};
+
+exports.paths = {
+    static: {
+        'src': 'static',
+        'dest': '',
+    }
 };
 ```
 
@@ -254,6 +310,13 @@ exports.stylesheets= {
     init: {},
     write: {}
   },
+};
+
+exports.paths = {
+    stylesheets: {
+        'src': 'stylesheets',
+        'dest': 'assets/stylesheets',
+    }
 };
 ```
 
