@@ -10,7 +10,7 @@ Plugin doesn't have to have a configuration / paths / preprocess or task scripts
 
 ## Configuration pre-process
 
-[plugins/example/preprocess-config.js](https://github.com/videinfra/static-website-builder/blob/master/plugins/example/preprocess-config.js) is an optional script used to validate and change the configuration. 
+[plugins/example/preprocess-config.js](https://github.com/videinfra/static-website-builder/blob/master/plugins/example/preprocess-config.js) is an optional script used to validate and change the configuration before gulp task is run.
 
 For example in the default configuration it's not possible to set paths relative to 'src' or 'dest' folders because that configuration is not defined yet. That can be done during preprocess, eg:
 
