@@ -1,6 +1,6 @@
 ##### Table of Contents  
-[Paths](#paths)
-[Config](#config)
+[Paths](#paths)  
+[Config](#config)  
 
 ## Paths
 
