@@ -1,3 +1,7 @@
+##### Table of Contents  
+[Paths](#paths)
+[Config](#config)
+
 ## Paths
 
 ```js
