@@ -1,6 +1,8 @@
 ##### Table of Contents  
 [Paths](#paths)  
 [Config](#config)  
+[Merge](#merge)  
+[Glob generator helper](#glob-generator-helper)  
 
 ## Paths
 
@@ -70,4 +72,104 @@ getConfig.getConfig(); // => {'paths': {...}, 'tasks': {...}, 'preprocess': {...
 Returns a value from config object by path
 ```js
 getConfig.getTaskConfig('javascripts', 'webpack' 'resolve'); // => {alias:{}}
+```
+
+
+## Merge
+
+```js
+const merge = require('@videinfra/example-website-builder/lib/merge');
+```
+#### `merge(dest, ...src)`
+Merge source objects into dest objects recursively. Uses [lodash/merge](https://lodash.com/docs/4.17.15#merge) but with support for merging arrays
+```js
+merge({'a': ['b'], 'c': {'d': 1}}, {'a': ['e'], 'c': {'e': 2}, 'f': 3);
+// => {'a': ['b', 'e'], 'c': {'d': 1, 'e': 2}, 'f': 3}
+```
+
+## Glob generator helper
+
+Helper to create globs and normalize for different operating systems.
+
+```js
+const glob = require('@videinfra/example-website-builder/lib/globs-helper');
+```
+
+#### `glob.paths(paths)`
+
+Creates a helper object with paths
+```js
+glob.paths(getConfig.getSourcePaths('html')); // => [GlobObject] instance
+```
+#### `glob.generate(...globs)`
+
+Outputs paths from all GlobObjects as array
+```js
+glob.generate(
+  glob.paths(getConfig.getSourcePaths('html')).allFiles(),
+  glob.paths(getConfig.getSourcePaths('data')).allFiles()
+);
+// => ['/www/my-project/html/src/html/**/*', '/www/my-project/html/src/data/**/*']
+```
+
+### Glob object methods
+
+#### `GlobObjectInstance.generate()`
+
+Returns an array of paths
+
+```js
+glob.paths(getConfig.getSourcePaths('html')).generate();
+// => ['/www/my-project/html/src/html']
+```
+
+#### `GlobObjectInstance.path(paths)`
+
+Add recursively additional paths
+
+```js
+glob.paths(getConfig.getSourcePaths('html')).paths(['a', 'b']).generate();
+// => ['/www/my-project/html/src/html/a', '/www/my-project/html/src/html/b']
+```
+
+#### `GlobObjectInstance.allFiles()`
+
+Adds a wildcard to match all files for the paths
+
+```js
+glob.paths(getConfig.getSourcePaths('html')).allFiles().generate();
+// => ['/www/my-project/html/src/html/**/*']
+```
+
+#### `GlobObjectInstance.filesWithExtensions(extensions)`
+
+Adds file extensions to the paths
+
+```js
+glob.paths(getConfig.getSourcePaths('html')).filesWithExtensions(['jpg']).generate();
+// => ['/www/my-project/html/src/html/**/*.jpg']
+
+glob.paths(getConfig.getSourcePaths('html')).filesWithExtensions(['jpg', 'png']).generate();
+// => ['/www/my-project/html/src/html/**/*.{jpg,png}']
+```
+
+#### `GlobObjectInstance.ignore()`
+
+Adds all paths to the ignore list, meaning that `gulp.src` won't be matching those files
+
+```js
+glob.paths(getConfig.getSourcePaths('html')).allFiles().ignore().generate();
+// => ['!/www/my-project/html/src/html/**/*']
+```
+
+#### `GlobObjectInstance.map(fn)`
+
+Runs array `.map` functions on all paths.
+
+```js
+function addHelloWorld (path, index) {
+  return path + '/hello-world';
+}
+glob.paths(getConfig.getSourcePaths('html')).map(addHelloWorld).generate();
+// => ['/www/my-project/html/src/html/hello-world']
 ```
