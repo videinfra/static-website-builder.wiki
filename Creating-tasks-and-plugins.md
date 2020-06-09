@@ -33,7 +33,7 @@ Each task can register to run at specific time during build or watch process:
 * `watch` - only during development build
 * `afterBuild` - only during production build, runs after all other tasks
 
-### Additional helper functions
+### Gulp pipe helper functions
 There are additional helper functions for tasks to minimize boilerplate code:
 
 ```js
@@ -45,3 +45,7 @@ taskStart handles unexpected errors in the gulp pipeline and logs errors to the 
 const taskEnd = require('@videinfra/example-website-builder/lib/gulp/task-end');
 ```
 taskEnd reloads file or whole browser page using browserSync when a file changes
+
+### Helper functions
+
+See [Helper functions](https://github.com/videinfra/static-website-builder/wiki/Helper-functions) wiki page for list of path and config helper functions.
