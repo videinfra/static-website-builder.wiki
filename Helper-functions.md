@@ -111,7 +111,7 @@ glob.generate(
   glob.paths(getConfig.getSourcePaths('html')).allFiles(),
   glob.paths(getConfig.getSourcePaths('data')).allFiles()
 );
-// => ['/www/my-project/html/src/html/**/*', '/www/my-project/html/src/data/**/*']
+// => ['/www/my-project/html/src/html/**', '/www/my-project/html/src/data/**']
 ```
 
 ### Glob object methods
@@ -140,7 +140,7 @@ Adds a wildcard to match all files for the paths
 
 ```js
 glob.paths(getConfig.getSourcePaths('html')).allFiles().generate();
-// => ['/www/my-project/html/src/html/**/*']
+// => ['/www/my-project/html/src/html/**']
 ```
 
 #### `GlobObjectInstance.filesWithExtensions(extensions)`
@@ -161,7 +161,7 @@ Adds all paths to the ignore list, meaning that `gulp.src` won't be matching tho
 
 ```js
 glob.paths(getConfig.getSourcePaths('html')).allFiles().ignore().generate();
-// => ['!/www/my-project/html/src/html/**/*']
+// => ['!/www/my-project/html/src/html/**']
 ```
 
 #### `GlobObjectInstance.map(fn)`
