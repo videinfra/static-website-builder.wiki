@@ -26,7 +26,7 @@
 
 By default builder will look for configuration file in [`config/config.js`](https://github.com/videinfra/static-website-builder/blob/master/init/default/config/config.js).
 
-Folder where to look for `config.js` can be changed by setting `BUILDER_CONFIG_PATH` environmental variable.
+Configuration config.js path can be changed by setting `BUILDER_CONFIG_FILE` environmental variable, default is `config/config.js`, it's relative to the project folder.
 
 ## Disabling tasks
 
