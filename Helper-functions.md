@@ -4,6 +4,8 @@
 [Merge](#merge)  
 [Glob generator helper](#glob-generator-helper)  
 
+Helper functions which can be used in task preprocess or gulp task to ease work with config, paths and `gulp.src` globs
+
 ## Paths
 
 ```js
