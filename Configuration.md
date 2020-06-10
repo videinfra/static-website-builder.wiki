@@ -313,7 +313,7 @@ Stylesheets task copies CSS files and runs them though postcss with autoprefixin
 
 To enable SASS/SCSS compiling include SASS plugin in the plugin list
 ```js
-exports.stylesheets= {
+exports.stylesheets = {
   // Glob list of files, which to ignore, relative to the stylesheet source folder
   // see https://gulpjs.com/docs/en/getting-started/explaining-globs/
   ignore: [],
