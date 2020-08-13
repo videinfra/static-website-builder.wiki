@@ -399,8 +399,8 @@ Additional TWIG functions to mimic symfony:
 
 ```js
 exports.plugins = [
-  require('@videinfra/static-website-builder/twig/symfony-filters'),
-  require('@videinfra/static-website-builder/twig/symfony-functions')
+  require('@videinfra/static-website-builder/plugins/twig/symfony-filters'),
+  require('@videinfra/static-website-builder/plugins/twig/symfony-functions')
 ];
 ```
 ```js
@@ -423,6 +423,6 @@ Additional TWIG filters from lodash:
 
 ```js
 exports.plugins = [
-  require('@videinfra/static-website-builder/twig/lodash-filters'),
+  require('@videinfra/static-website-builder/plugins/twig/lodash-filters'),
 ];
 ```
