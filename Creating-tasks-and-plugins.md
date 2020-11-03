@@ -49,3 +49,14 @@ taskEnd reloads file or whole browser page using browserSync when a file changes
 ### Helper functions
 
 See [Helper functions](https://github.com/videinfra/static-website-builder/wiki/Helper-functions) wiki page for list of path and config helper functions.
+
+### Running only a plugin task
+
+For testing you can run a specific gulp task associated with a plugin using one of these commands:
+```
+npx builder PLUGIN_NAME-beforeBuild
+npx builder PLUGIN_NAME-build
+npx builder PLUGIN_NAME-beforeWatch
+npx builder PLUGIN_NAME-watch
+npx builder PLUGIN_NAME-afterBuild
+```
