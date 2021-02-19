@@ -373,6 +373,23 @@ exports.stylesheets= {
 };
 ```
 
+#### Using Dart SASS
+
+```
+npm install sass fibers --save
+```
+```js
+const sass = require('gulp-sass');
+sass.compiler = require('sass');
+
+exports.stylesheets = {
+    sass: {
+        // Use Fiber for faster compilation
+        fiber: require('fibers'),
+    }
+};
+```
+
 ### [TWIG plugin](https://github.com/videinfra/static-website-builder/blob/master/plugins/twig.js)
 TWIG support to render .twig templates into html
 
