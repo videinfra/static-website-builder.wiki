@@ -370,6 +370,9 @@ exports.stylesheets= {
   sass: {
     includePaths: ['./node_modules'],
   },
+
+  // Use legacy `node-sass` instead of modern `sass`
+  legacy: true,
 };
 ```
 
