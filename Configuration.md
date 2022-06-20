@@ -378,17 +378,10 @@ exports.stylesheets= {
 
 #### Using Dart SASS
 
-```
-npm install sass fibers --save
-```
 ```js
-const sass = require('gulp-sass');
-sass.compiler = require('sass');
-
 exports.stylesheets = {
     sass: {
-        // Use Fiber for faster compilation
-        fiber: require('fibers'),
+        legacy: false,
     }
 };
 ```
